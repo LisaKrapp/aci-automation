@@ -1,0 +1,13 @@
+- name: Query common tenant contracts
+  cisco.aci.aci_contract:
+    host: "{{ aci_host }}"
+    username: "{{ aci_user }}"
+    password: "{{ aci_password }}"
+    validate_certs: false
+    tenant: "{{ tenant_name }}"
+    state: query
+  register: tenant_query
+
+- name: Extract contract names
+  ansible.builtin.debug:
+    msg: "{{tenant_query | community.general.json_query('current[0].fvTenant.children[*].vzBrCP.attributes.name') }}"

@@ -1,0 +1,38 @@
+- name: Add a new tenant
+  cisco.aci.aci_tenant:
+    host: "{{ aci_host }}"
+    username: "{{ aci_user }}"
+    password: "{{ aci_password }}"
+    validate_certs: false
+    tenant: "{{ tenant_name }}"
+    description: Workshop tenant
+    state: present
+
+- name: Create Application Profile
+  cisco.aci.aci_ap:
+    host: "{{ aci_host }}"
+    username: "{{ aci_user }}"
+    password: "{{ aci_password }}"
+    validate_certs: false
+    tenant: "{{ tenant_name }}"
+    ap: workshop
+    description: Workshop AP
+    monitoring_policy: default
+    state: present
+
+- name: Create EPGs
+  cisco.aci.aci_epg:
+    host: "{{ aci_host }}"
+    username: "{{ aci_user }}"
+    password: "{{ aci_password }}"
+    validate_certs: false
+    tenant: "{{ tenant_name }}"
+    ap: workshop
+    epg: "{{ item.name }}"
+    description: "{{ item.description }}"
+    monitoring_policy: default
+    state: present
+  loop:
+    - { name: 'web', description: 'Web EPG' }
+    - { name: 'app', description: 'APP EPG' }
+    - { name: 'db', description: 'DB EPG' }

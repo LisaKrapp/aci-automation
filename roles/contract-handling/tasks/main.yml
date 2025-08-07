@@ -1,0 +1,4 @@
+---
+# tasks file for contract-handling
+- name: Contract Information
+  ansible.builtin.include_tasks: get_contracts.yml

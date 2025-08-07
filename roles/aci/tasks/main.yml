@@ -1,0 +1,7 @@
+---
+# tasks file for aci
+- name: Setup Connection to ACI
+  ansible.builtin.import_tasks: setup_connection.yml
+
+- name: Create a new tenant
+  ansible.builtin.import_tasks: new_tenant.yml

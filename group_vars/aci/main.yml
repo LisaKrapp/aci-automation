@@ -1,0 +1,3 @@
+aci_host: "sandboxapicdc.cisco.com"
+aci_user: "admin"
+ansible_connection: "local"

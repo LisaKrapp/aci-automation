@@ -1,0 +1,7 @@
+- name: Ensure connection to ACI
+  cisco.aci.aci_system:
+    host: "{{ aci_host }}"
+    username: "{{ aci_user }}"
+    password: "{{ aci_password }}"
+    validate_certs: false
+    state: query
