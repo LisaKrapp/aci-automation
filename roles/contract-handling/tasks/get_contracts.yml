@@ -10,4 +10,4 @@
 
 - name: Extract contract names
   ansible.builtin.debug:
-    msg: "{{tenant_query | community.general.json_query('current[0].fvTenant.children[*].vzBrCP.attributes.name') }}"
+    msg: "{{ tenant_query | community.general.json_query('current[0].fvTenant.children[*].vzBrCP.attributes.name') }}"

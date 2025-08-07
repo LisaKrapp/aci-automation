@@ -4,7 +4,7 @@
     username: "{{ aci_user }}"
     password: "{{ aci_password }}"
     validate_certs: false
-    tenant: "{{ tenant_name }}"
+    tenant: "{{ tenant_name }}" # from role vars
     description: Workshop tenant
     state: present
 
