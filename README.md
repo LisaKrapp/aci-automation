@@ -30,13 +30,13 @@ ansible-galaxy collection install -r requirements.yml
 ```code
 aci-automation/ 
 ├── group_vars/ 
-│ └── aci/ # Group-specific variables for the 'aci' group (e.g., vault.yml, main.yml) 
+│ └── aci/ # Group-specific variables for the 'aci' group 
 ├── roles/ 
 │ ├── aci/ # Role for general ACI configuration tasks 
-│ └── contract-handling/ # Role for managing ACI contracts and related objects 
+│ └── contract-handling/ # Role for managing ACI contracts
 ├── aci-inventory.ini # Static inventory file listing ACI controllers 
 ├── aci.yml # Main playbook for executing ACI automation tasks 
-├── ansible.cfg # Ansible configuration file (e.g., paths, vault settings) 
+├── ansible.cfg # Ansible configuration file
 ├── README.md # Project documentation 
 └── requirements.yml # Ansible collections dependencies
 ```
